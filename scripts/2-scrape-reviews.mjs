@@ -241,7 +241,7 @@ async function main() {
   const allTokens = [
     ...new Set([
       ...(process.env.APIFY_TOKENS || '').split(','),
-      process.env.APIFY_FRESH_TOKEN || '',
+      ...(process.env.APIFY_FRESH_TOKEN || '').split(','),
     ].map((s) => s.trim()).filter(Boolean)),
   ];
 
